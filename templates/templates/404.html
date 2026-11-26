@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Page Not Found | WiMPa Tech Solutions{% endblock %}
+
+{% block content %}
+
+<section class="error-page">
+    <div class="container error-content">
+
+        <span class="error-code">404</span>
+
+        <h1>Oops! Page Not Found.</h1>
+
+        <p>
+            The page you're looking for may have been moved
+            or doesn't exist anymore.
+        </p>
+
+        <a href="{% url 'home' %}" class="btn btn-primary">
+            Back to Homepage
+        </a>
+
+    </div>
+</section>
+
+{% endblock %}

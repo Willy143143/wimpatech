@@ -1,0 +1,149 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta name="description"
+        content="WiMPa Tech Solutions offers professional graphic design, social media creatives, branding, posters, banners and digital advertising designs.">
+    
+    <meta name="keywords"
+        content="WiMPa Tech Solutions, graphic design, social media design, branding, digital creatives, posters, banners">
+    
+    <meta name="author" content="WiMPa Tech Solutions">
+    
+    <meta name="robots" content="index, follow">
+    
+    <meta name="theme-color" content="#155EEF">
+
+<!-- Social Media Sharing Metadata -->
+<meta property="og:title" content="WiMPa Tech Solutions | Creative Digital Design">
+<meta property="og:description"
+    content="Creativity That Makes You Visible. Professional designs for businesses, brands and creators.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WiMPa Tech Solutions">
+<meta property="og:url" content="https://YOUR-DOMAIN.com">
+<meta property="og:image" content="https://YOUR-DOMAIN.com/static/images/og-image.jpg">
+
+<link rel="icon" type="image/png" href="{% static 'images/favicon.png' %}">
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <!-- HEADER AND NAVIGATION -->
+    <header class="site-header">
+        <nav class="navbar container">
+    
+            <!-- Brand -->
+            <a href="{% url 'home' %}" class="brand">
+                <span class="brand-name">WiMPa</span>
+                <span class="brand-subtitle">TECH SOLUTIONS</span>
+            </a>
+    
+            <!-- Mobile Menu Button -->
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu"
+                aria-expanded="false" aria-controls="navLinks">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+    
+            <!-- Navigation Links -->
+            <div class="nav-links" id="navLinks">
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'home' %}#services">Services</a>
+                <a href="{% url 'home' %}#portfolio">Our Work</a>
+                <a href="{% url 'home' %}#about">About Us</a>
+                <a href="{% url 'contact' %}" class="nav-contact">Contact Us</a>
+            </div>
+    
+        </nav>
+    </header>
+
+    <!-- PAGE CONTENT -->
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-content">
+    
+            <div class="footer-brand">
+                <h2>WiMPa</h2>
+                <span>TECH SOLUTIONS</span>
+                <p>Creativity That Makes You Visible.</p>
+            </div>
+    
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'home' %}#services">Services</a>
+                <a href="{% url 'home' %}#portfolio">Our Work</a>
+                <a href="{% url 'home' %}#about">About Us</a>
+            </div>
+    
+            <div class="footer-contact">
+                <h3>Get In Touch</h3>
+                <a href="{% url 'contact' %}">Contact Us</a>
+                <p>
+                    <div class="footer-social">
+                        <a href="https://instagram.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer">Instagram</a>
+                    
+                        <a href="https://facebook.com/YOUR_PAGE" target="_blank" rel="noopener noreferrer">Facebook</a>
+                    
+                        <a href="https://tiktok.com/@YOUR_USERNAME" target="_blank" rel="noopener noreferrer">TikTok</a>
+                    
+                        <a href="https://wa.me/YOUR_WHATSAPP_NUMBER" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+
+                        <a href="https://canva.com/Willy Pat" target="_blank" rel="noopener noreferrer">Canva</a>
+                    </div>
+                </p>
+            </div>
+    
+        </div>
+    
+        <div class="footer-bottom">
+            <p>&copy; {% now "Y" %} WiMPa Tech Solutions. All rights reserved.</p>
+        </div>
+    </footer>
+
+<!-- Floating WhatsApp Button -->
+<a href="https://wa.me/+256763613594" class="whatsapp-float" target="_blank" rel="noopener noreferrer"
+    aria-label="Chat with WiMPa on WhatsApp">
+
+    WhatsApp
+</a>
+
+
+</body>
+
+<script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', function () {
+        const isOpen = navLinks.classList.toggle('active');
+
+        menuToggle.setAttribute('aria-expanded', isOpen);
+        menuToggle.setAttribute(
+            'aria-label',
+            isOpen ? 'Close navigation menu' : 'Open navigation menu'
+        );
+    });
+
+    navLinks.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+            navLinks.classList.remove('active');
+            menuToggle.setAttribute('aria-expanded', 'false');
+            menuToggle.setAttribute('aria-label', 'Open navigation menu');
+        });
+    });
+</script>
+
+
+</html>

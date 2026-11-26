@@ -1,0 +1,172 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home | WiMPa Tech Solutions{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container hero-content">
+
+        <div class="hero-text">
+            <span class="eyebrow">
+                CREATIVE DIGITAL DESIGN AGENCY
+            </span>
+
+            <h1>
+                Creativity That
+                <span>Makes You Visible.</span>
+            </h1>
+
+            <p>
+                We create powerful visual designs that help
+                businesses, brands and individuals stand out.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#services" class="btn btn-primary">
+                    Explore Our Services
+                </a>
+
+                <a href="#portfolio" class="btn btn-outline">
+                    View Our Work
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="visual-card">
+                <span>WiMPa</span>
+                <h2>DESIGN.</h2>
+                <h2>CREATE.</h2>
+                <h2>INSPIRE.</h2>
+                <p>Creativity That Makes You Visible.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- Services Section -->
+<section class="services section" id="services">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="eyebrow">WHAT WE DO</span>
+            <h2>Our Creative Services</h2>
+            <p>Creative solutions that help your brand stand out.</p>
+        </div>
+
+        <div class="services-grid">
+            {% for service in services %}
+            <div class="service-card">
+
+                {% if service.image %}
+                <div class="service-image">
+                    <img src="{{ service.image.url }}" alt="{{ service.title }}">
+                </div>
+                {% endif %}
+
+                <div class="service-content">
+                    <h3>{{ service.title }}</h3>
+                    <p>{{ service.description }}</p>
+                </div>
+
+            </div>
+            {% empty %}
+            <p>Our creative services will be displayed here soon.</p>
+            {% endfor %}
+        </div>
+
+    </div>
+</section>
+
+<!-- About Section -->
+<section class="about section" id="about">
+    <div class="container about-content">
+
+        <div class="about-text">
+            <span class="eyebrow">ABOUT WiMPa</span>
+
+            <h2>We Turn Ideas Into Visual Impact.</h2>
+
+            <p>
+                WiMPa Tech Solutions is a creative digital design agency
+                helping businesses, brands and creators build a strong
+                visual presence.
+            </p>
+
+            <p>
+                From social media graphics to branding and advertising
+                designs, we bring your ideas to life.
+            </p>
+
+            <a href="{% url 'contact' %}" class="btn btn-primary">
+                Work With Us
+            </a>
+        </div>
+
+        <div class="about-visual">
+            <div class="about-card">
+                <span>WiMPa</span>
+                <h3>CREATIVITY</h3>
+                <h3>MEETS</h3>
+                <h3>IMPACT.</h3>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- Portfolio Section -->
+<section class="portfolio section" id="portfolio">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="eyebrow">OUR WORK</span>
+            <h2>Creative Work. Real Impact.</h2>
+            <p>Explore some of our creative designs.</p>
+        </div>
+
+        <div class="portfolio-grid">
+            {% for project in projects %}
+            <div class="portfolio-card">
+
+                <div class="portfolio-image">
+                    <img src="{{ project.image.url }}" alt="{{ project.title }}">
+                </div>
+
+                <div class="portfolio-content">
+                    <h3>{{ project.title }}</h3>
+                    <span>{{ project.get_category_display }}</span>
+                </div>
+
+            </div>
+            {% empty %}
+            <p>Our creative portfolio is coming soon.</p>
+            {% endfor %}
+        </div>
+
+        <div class="portfolio-action">
+            <a href="{% url 'contact' %}" class="btn btn-primary">
+                Create Something With Us
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact section" id="contact">
+    <div class="container">
+        <span class="eyebrow">LET'S WORK TOGETHER</span>
+        <h2>Have a Project in Mind?</h2>
+        <p>Let's bring your creative ideas to life.</p>
+        <a href="{% url 'contact' %}" class="btn btn-primary">
+            Send Us an Enquiry
+        </a>
+    </div>
+</section>
+
+{% endblock %}
