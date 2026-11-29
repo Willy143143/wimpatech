@@ -1527,3 +1527,30 @@ a {
         right: 8px;
     }
 }
+
+/* WiMPa BRAND LOGO */
+.site-logo {
+    display: block;
+    width: 170px;
+    height: auto;
+    object-fit: contain;
+}
+
+.footer-logo {
+    display: block;
+    width: 190px;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    margin-bottom: 12px;
+}
+
+@media (max-width: 600px) {
+    .site-logo {
+        width: 135px;
+    }
+
+    .footer-logo {
+        width: 165px;
+    }
+}

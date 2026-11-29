@@ -39,8 +39,7 @@
     
             <!-- Brand -->
             <a href="{% url 'home' %}" class="brand">
-                <span class="brand-name">WiMPa</span>
-                <span class="brand-subtitle">TECH SOLUTIONS</span>
+                <img src="{% static 'images/wimpa-logo.png' %}" alt="WiMPa Tech Solutions" class="site-logo">
             </a>
     
             <!-- Mobile Menu Button -->
@@ -74,9 +73,9 @@
         <div class="container footer-content">
     
             <div class="footer-brand">
-                <h2>WiMPa</h2>
-                <span>TECH SOLUTIONS</span>
-                <p>Creativity br> That Makes You Visible. </p>
+                <img src="{% static 'images/wimpa-logo.png' %}" alt="WiMPa Tech Solutions" class="footer-logo">
+            
+                <p>Creativity That <br> Makes You Visible.</p>
             </div>
     
             <div class="footer-links">
@@ -124,6 +123,9 @@
     <img id="lightboxImage" src="" alt="Enlarged design preview">
 
     <button class="lightbox-nav lightbox-next" id="lightboxNext" type="button" aria-label="Next image">&#10095;</button>
+
+    <!-- WiMPa Logo on enlarged image -->
+    <img src="{% static 'images/wimpa-logo.png' %}" alt="WiMPa Logo" class="lightbox-logo">
 
 </div>
 
