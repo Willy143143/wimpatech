@@ -1,0 +1,109 @@
+
+from django.core.validators import MinValueValidator, MaxValueValidator
+from django.db import models
+
+
+class Testimonial(models.Model):
+    name = models.CharField(max_length=150)
+    role = models.CharField(max_length=150, blank=True)
+    message = models.TextField()
+    photo = models.ImageField(
+        upload_to='testimonials/',
+        blank=True,
+        null=True
+    )
+    rating = models.PositiveSmallIntegerField(
+        default=5,
+        validators=[MinValueValidator(1), MaxValueValidator(5)],
+        help_text='Number of stars, from 1 to 5.'
+    )
+    is_active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return self.name
+
+class Achievement(models.Model):
+    title = models.CharField(max_length=100)
+    number = models.PositiveIntegerField(default=0)
+    suffix = models.CharField(max_length=20, blank=True)
+    is_active = models.BooleanField(default=True)
+    display_order = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ['display_order']
+
+    def __str__(self):
+        return self.title
+
+
+class WorkStep(models.Model):
+    title = models.CharField(max_length=100)
+    description = models.TextField()
+    icon = models.CharField(
+        max_length=50,
+        blank=True,
+        help_text='Example: message-circle, palette, check-circle'
+    )
+    display_order = models.PositiveIntegerField(default=0)
+    is_active = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ['display_order']
+
+    def __str__(self):
+        return self.title
+
+
+class FAQ(models.Model):
+    question = models.CharField(max_length=255)
+    answer = models.TextField()
+    display_order = models.PositiveIntegerField(default=0)
+    is_active = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ['display_order']
+
+    def __str__(self):
+        return self.question
+
+class Package(models.Model):
+    name = models.CharField(max_length=100)
+    price = models.CharField(
+        max_length=60,
+        help_text='Example: UGX 50,000 or From UGX 100,000'
+    )
+    description = models.CharField(max_length=160, blank=True)
+    features = models.TextField(help_text='One feature per line.')
+    is_popular = models.BooleanField(
+        default=False,
+        help_text='Highlights this package as the best choice.'
+    )
+    display_order = models.PositiveIntegerField(default=0)
+    is_active = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ['display_order']
+
+    def __str__(self):
+        return self.name
+
+    @property
+    def features_list(self):
+        return [line.strip() for line in self.features.splitlines() if line.strip()]
+
+
+class Brand(models.Model):
+    name = models.CharField(max_length=100)
+    logo = models.ImageField(upload_to='brands/')
+    display_order = models.PositiveIntegerField(default=0)
+    is_active = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ['display_order']
+
+    def __str__(self):
+        return self.name

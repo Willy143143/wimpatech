@@ -49,6 +49,8 @@ INSTALLED_APPS = [
     'apps.services',
     'apps.portfolio',
     'apps.contact',
+    'apps.videos',
+    'apps.content',
 
 ]
 

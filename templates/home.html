@@ -5,14 +5,12 @@
 
 {% block content %}
 
-<!-- Hero Section -->
+<!-- HERO -->
 <section class="hero">
     <div class="container hero-content">
 
         <div class="hero-text">
-            <span class="eyebrow">
-                CREATIVE DIGITAL DESIGN AGENCY
-            </span>
+            <span class="eyebrow">CREATIVE DIGITAL DESIGN AGENCY</span>
 
             <h1>
                 Creativity That
@@ -25,13 +23,8 @@
             </p>
 
             <div class="hero-buttons">
-                <a href="#services" class="btn btn-primary">
-                    Explore Our Services
-                </a>
-
-                <a href="#portfolio" class="btn btn-outline">
-                    View Our Work
-                </a>
+                <a href="#services" class="btn btn-primary">Explore Our Services</a>
+                <a href="#portfolio" class="btn btn-outline">View Our Work</a>
             </div>
         </div>
 
@@ -48,7 +41,62 @@
     </div>
 </section>
 
-<!-- Services Section -->
+<!-- BRANDS -->
+{% if brands %}
+<section class="brands" aria-label="Brands we have worked with">
+    <div class="container">
+        <p class="brands-title">Trusted by brands and creators</p>
+        <div class="brands-row">
+            {% for brand in brands %}
+            <img src="{{ brand.logo.url }}" alt="{{ brand.name }}" loading="lazy">
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- VIDEOS -->
+{% if videos %}
+<section class="videos section" id="videos">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="eyebrow">SEE US IN ACTION</span>
+            <h2>Creativity in Motion</h2>
+            <p>Watch how we bring ideas to life.</p>
+        </div>
+
+        <div class="videos-grid">
+            {% for video in videos %}
+            <article class="video-card">
+
+                <div class="video-thumb" role="button" tabindex="0" data-type="{{ video.video_type }}" data-src="{{ video.source_url }}" aria-label="Play {{ video.title }}">
+                    {% if video.video_type == 'upload' and video.video_file %}
+                    <video class="video-auto" src="{{ video.video_file.url }}" poster="{{ video.preview_image }}" autoplay muted loop playsinline preload="metadata"></video>
+                    {% elif video.card_embed_url %}
+                    <iframe class="video-auto-frame" src="{{ video.card_embed_url }}" title="{{ video.title }}" allow="autoplay; encrypted-media" loading="lazy" tabindex="-1"></iframe>
+                    {% elif video.preview_image %}
+                    <img src="{{ video.preview_image }}" alt="{{ video.title }}" loading="lazy">
+                    {% else %}
+                    <div class="video-placeholder"></div>
+                    {% endif %}
+                    <span class="video-play">&#9654;</span>
+                </div>
+
+                <div class="video-info">
+                    <h3>{{ video.title }}</h3>
+                    {% if video.description %}<p>{{ video.description }}</p>{% endif %}
+                </div>
+
+            </article>
+            {% endfor %}
+        </div>
+
+    </div>
+</section>
+{% endif %}
+
+<!-- SERVICES -->
 <section class="services section" id="services">
     <div class="container">
 
@@ -64,14 +112,17 @@
 
                 {% if service.image %}
                 <div class="service-image">
-                    <img src="{{ service.image.url }}" alt="{{ service.title }}">
+                    <img src="{{ service.image.url }}" alt="{{ service.title }}" loading="lazy">
                 </div>
                 {% endif %}
 
-                <div class="service-content">
-                    <h3>{{ service.title }}</h3>
-                    <p>{{ service.description }}</p>
-                </div>
+                    <div class="service-content">
+                        <h3>{{ service.title }}</h3>
+                        <p>{{ service.description }}</p>
+                        <a class="quote-link"
+                        href="https://wa.me/256763613594?text=Hi%20WiMPa%2C%20I%27m%20interested%20in%20{{ service.title|urlencode }}.%20Please%20send%20me%20a%20quote."
+                        target="_blank" rel="noopener noreferrer">Get a quote on WhatsApp &rarr;</a>
+                    </div>
 
             </div>
             {% empty %}
@@ -82,7 +133,121 @@
     </div>
 </section>
 
-<!-- About Section -->
+<!-- HOW WE WORK -->
+{% if work_steps %}
+<section class="work-process section" id="how-we-work">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="eyebrow">OUR PROCESS</span>
+            <h2>How We Work</h2>
+            <p>From your idea to a finished design, we keep the process simple.</p>
+        </div>
+
+        <div class="work-steps-grid">
+            {% for step in work_steps %}
+            <div class="work-step-card">
+                <span class="step-number">0{{ forloop.counter }}</span>
+                <h3>{{ step.title }}</h3>
+                <p>{{ step.description }}</p>
+            </div>
+            {% endfor %}
+        </div>
+
+    </div>
+</section>
+{% endif %}
+
+<!-- PRICING -->
+{% if packages %}
+<section class="pricing section" id="pricing">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="eyebrow">PACKAGES</span>
+            <h2>Simple, Clear Pricing</h2>
+            <p>Choose a package that fits your project.</p>
+        </div>
+
+        <div class="pricing-grid">
+            {% for package in packages %}
+            <div class="pricing-card {% if package.is_popular %}popular{% endif %}">
+                {% if package.is_popular %}<span class="pricing-badge">Most Popular</span>{% endif %}
+
+                <h3>{{ package.name }}</h3>
+                <p class="pricing-price">{{ package.price }}</p>
+                <p class="pricing-desc">{{ package.description }}</p>
+
+                <ul>
+                    {% for feature in package.features_list %}
+                    <li>{{ feature }}</li>
+                    {% endfor %}
+                </ul>
+
+                <a class="btn btn-primary"
+                    href="https://wa.me/256763613594?text=Hi%20WiMPa%2C%20I%27d%20like%20the%20{{ package.name|urlencode }}%20package."
+                    target="_blank" rel="noopener noreferrer">Order on WhatsApp</a>
+            </div>
+            {% endfor %}
+        </div>
+
+    </div>
+</section>
+{% endif %}
+
+<!-- PORTFOLIO -->
+<section class="portfolio section" id="portfolio">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="eyebrow">OUR WORK</span>
+            <h2>Creative Work. Real Impact.</h2>
+            <p>Explore some of our creative designs.</p>
+        </div>
+
+        <div class="portfolio-grid">
+            {% for project in projects %}
+            <div class="portfolio-card">
+
+                <div class="portfolio-image">
+                    <img src="{{ project.image.url }}" alt="{{ project.title }}" loading="lazy">
+                </div>
+
+                <div class="portfolio-content">
+                    <h3>{{ project.title }}</h3>
+                    <span>{{ project.get_category_display }}</span>
+                </div>
+
+            </div>
+            {% empty %}
+            <p>Our creative portfolio is coming soon.</p>
+            {% endfor %}
+        </div>
+
+        <div class="portfolio-action">
+            <a href="{% url 'contact' %}" class="btn btn-primary">Create Something With Us</a>
+        </div>
+
+    </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+{% if achievements %}
+<section class="achievements-section section" id="achievements">
+    <div class="container">
+        <div class="achievements-grid">
+            {% for item in achievements %}
+            <div class="achievement-card">
+                <h2><span class="count-up" data-target="{{ item.number }}">{{ item.number }}</span>{{ item.suffix }}</h2>
+                <p>{{ item.title }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- ABOUT -->
 <section class="about section" id="about">
     <div class="container about-content">
 
@@ -102,9 +267,7 @@
                 designs, we bring your ideas to life.
             </p>
 
-            <a href="{% url 'contact' %}" class="btn btn-primary">
-                Work With Us
-            </a>
+            <a href="{% url 'contact' %}" class="btn btn-primary">Work With Us</a>
         </div>
 
         <div class="about-visual">
@@ -119,53 +282,104 @@
     </div>
 </section>
 
-<!-- Portfolio Section -->
-<section class="portfolio section" id="portfolio">
+<!-- CUSTOMER FEEDBACK -->
+<section class="feedback section" id="feedback">
     <div class="container">
 
         <div class="section-heading">
-            <span class="eyebrow">OUR WORK</span>
-            <h2>Creative Work. Real Impact.</h2>
-            <p>Explore some of our creative designs.</p>
+            <span class="eyebrow">CLIENT FEEDBACK</span>
+            <h2>What Our Clients Say</h2>
         </div>
 
-        <div class="portfolio-grid">
-            {% for project in projects %}
-            <div class="portfolio-card">
-
-                <div class="portfolio-image">
-                    <img src="{{ project.image.url }}" alt="{{ project.title }}">
-                </div>
-
-                <div class="portfolio-content">
-                    <h3>{{ project.title }}</h3>
-                    <span>{{ project.get_category_display }}</span>
-                </div>
-
-            </div>
-            {% empty %}
-            <p>Our creative portfolio is coming soon.</p>
+        {% if testimonials %}
+        <div class="feedback-grid">
+            {% for testimonial in testimonials %}
+            <figure class="feedback-card">
+                <div class="stars" style="--rating: {{ testimonial.rating }}" role="img"
+                    aria-label="Rated {{ testimonial.rating }} out of 5"></div>
+                <blockquote>&ldquo;{{ testimonial.message }}&rdquo;</blockquote>
+                <figcaption>
+                    {{ testimonial.name }}
+                    <span>{{ testimonial.role }}</span>
+                </figcaption>
+            </figure>
             {% endfor %}
         </div>
+        {% endif %}
 
-        <div class="portfolio-action">
-            <a href="{% url 'contact' %}" class="btn btn-primary">
-                Create Something With Us
-            </a>
+        <div class="feedback-bar">
+
+            <div class="feedback-bar-left">
+                <strong>Your feedback</strong>
+                <div class="rate-line">
+                    <span>Rate us</span>
+                    <div class="star-input" role="radiogroup" aria-label="Your rating">
+                        <input type="radio" id="star5" name="rating" value="5" form="feedbackForm" required><label
+                            for="star5" title="5 stars">&#9733;</label>
+                        <input type="radio" id="star4" name="rating" value="4" form="feedbackForm"><label for="star4"
+                            title="4 stars">&#9733;</label>
+                        <input type="radio" id="star3" name="rating" value="3" form="feedbackForm"><label for="star3"
+                            title="3 stars">&#9733;</label>
+                        <input type="radio" id="star2" name="rating" value="2" form="feedbackForm"><label for="star2"
+                            title="2 stars">&#9733;</label>
+                        <input type="radio" id="star1" name="rating" value="1" form="feedbackForm"><label for="star1"
+                            title="1 star">&#9733;</label>
+                    </div>
+                </div>
+            </div>
+
+            <form id="feedbackForm" method="post" action="{% url 'submit_feedback' %}" class="feedback-bar-form">
+                {% csrf_token %}
+                <input type="text" name="name" placeholder="Your name" maxlength="150" required>
+                <input type="text" name="message" placeholder="Write your feedback" maxlength="600" required>
+                <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <button type="submit" class="btn btn-primary">Send</button>
+            </form>
+
         </div>
+
+        {% if feedback_status == 'sent' %}
+        <p class="form-message success feedback-note">Thank you! Your feedback will appear once approved.</p>
+        {% endif %}
+
+        {% if feedback_status == 'error' %}
+        <p class="form-message error feedback-note">Please add your name, feedback and star rating, then try again.</p>
+        {% endif %}
 
     </div>
 </section>
 
-<!-- Contact Section -->
+<!-- FAQ -->
+{% if faqs %}
+<section class="faq-section section" id="faq">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="eyebrow">NEED TO KNOW</span>
+            <h2>Frequently Asked Questions</h2>
+            <p>Answers to some common questions about our services.</p>
+        </div>
+
+        <div class="faq-list">
+            {% for faq in faqs %}
+            <details class="faq-item">
+                <summary>{{ faq.question }}</summary>
+                <p>{{ faq.answer }}</p>
+            </details>
+            {% endfor %}
+        </div>
+
+    </div>
+</section>
+{% endif %}
+
+<!-- FINAL CALL TO ACTION -->
 <section class="contact section" id="contact">
     <div class="container">
         <span class="eyebrow">LET'S WORK TOGETHER</span>
         <h2>Have a Project in Mind?</h2>
         <p>Let's bring your creative ideas to life.</p>
-        <a href="{% url 'contact' %}" class="btn btn-primary">
-            Send Us an Enquiry
-        </a>
+        <a href="{% url 'contact' %}" class="btn btn-primary">Send Us an Enquiry</a>
     </div>
 </section>
 
