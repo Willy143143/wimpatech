@@ -1,8 +1,12 @@
+from django.db.models import Q
+from django.utils import timezone
 from django.shortcuts import render, redirect
 from django.urls import reverse
 from django.views.decorators.http import require_POST
 
-from apps.content.models import Testimonial, Achievement, WorkStep, FAQ, Package, Brand
+from apps.content.models import (
+    Testimonial, Achievement, WorkStep, FAQ, Package, Brand, SpecialAdvert
+)
 from apps.services.models import Service
 from apps.portfolio.models import Project
 from apps.videos.models import Video
@@ -27,6 +31,12 @@ def home(request):
     packages = Package.objects.filter(is_active=True)
     brands = Brand.objects.filter(is_active=True)
 
+    advert = SpecialAdvert.objects.filter(
+        is_active=True
+    ).filter(
+        Q(ends_on__isnull=True) | Q(ends_on__gte=timezone.localdate())
+    ).first()
+
     context = {
         'services': services,
         'projects': projects,
@@ -37,6 +47,7 @@ def home(request):
         'faqs': faqs,
         'packages': packages,
         'brands': brands,
+        'advert': advert,
         'feedback_status': request.GET.get('feedback', ''),
     }
 

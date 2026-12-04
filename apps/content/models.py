@@ -1,5 +1,6 @@
 
 from django.core.validators import MinValueValidator, MaxValueValidator
+from urllib.parse import quote
 from django.db import models
 
 
@@ -107,3 +108,43 @@ class Brand(models.Model):
 
     def __str__(self):
         return self.name
+
+class SpecialAdvert(models.Model):
+    badge = models.CharField(
+        max_length=40,
+        default='Special Offer',
+        help_text='Small label on top, e.g. Special Offer, New, Limited Time.'
+    )
+    title = models.CharField(max_length=120)
+    description = models.CharField(max_length=220, blank=True)
+    image = models.ImageField(
+        upload_to='adverts/',
+        blank=True,
+        null=True,
+        help_text='Optional. A wide image works best.'
+    )
+    button_text = models.CharField(max_length=40, default='Claim on WhatsApp')
+    button_link = models.URLField(
+        blank=True,
+        help_text='Optional. Leave empty to open WhatsApp with this advert title.'
+    )
+    ends_on = models.DateField(
+        blank=True,
+        null=True,
+        help_text='Optional. The advert hides itself after this date.'
+    )
+    is_active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return self.title
+
+    @property
+    def action_url(self):
+        if self.button_link:
+            return self.button_link
+        text = f"Hi WiMPa, I'm interested in: {self.title}"
+        return f'https://wa.me/256763613594?text={quote(text)}'

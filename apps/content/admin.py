@@ -1,6 +1,6 @@
 
 from django.contrib import admin
-from .models import Testimonial, Achievement, WorkStep, FAQ, Package, Brand
+from .models import Testimonial, Achievement, WorkStep, FAQ, Package, Brand, SpecialAdvert
 
 
 @admin.register(Testimonial)
@@ -42,3 +42,8 @@ class PackageAdmin(admin.ModelAdmin):
 class BrandAdmin(admin.ModelAdmin):
     list_display = ('name', 'display_order', 'is_active')
     list_editable = ('display_order', 'is_active')
+
+@admin.register(SpecialAdvert)
+class SpecialAdvertAdmin(admin.ModelAdmin):
+    list_display = ('title', 'badge', 'ends_on', 'is_active', 'created_at')
+    list_editable = ('is_active',)

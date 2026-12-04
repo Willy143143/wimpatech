@@ -781,18 +781,90 @@ section[id] {
 }
 
 
-/* 14. HOMEPAGE CONTACT CALL TO ACTION
---------------------------------------------------------- */
+/* =========================================================
+  14.  CTA + SPECIAL ADVERT
+========================================================= */
 
-.contact {
+.cta-wrap {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    align-items: stretch;
+}
+
+.cta-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     text-align: center;
+    padding: 28px 20px;
 }
 
-.contact p {
-    color: var(--muted);
-    margin-bottom: 18px;
+.cta-box .btn {
+    align-self: center;
 }
 
+.advert-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--charcoal), #0B1B3F);
+    color: var(--white);
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(21, 94, 239, 0.2);
+}
+
+.advert-image {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    display: block;
+}
+
+.advert-body {
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.advert-badge {
+    background: var(--amber);
+    color: var(--charcoal);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+}
+
+.advert-body h3 {
+    font-size: 1.4rem;
+    line-height: 1.3;
+}
+
+.advert-body p {
+    color: #CBD5E1;
+    font-size: 0.95rem;
+}
+
+.advert-date {
+    color: var(--amber);
+    font-weight: 600;
+}
+
+.btn-amber {
+    background: var(--amber);
+    color: var(--charcoal);
+    margin-top: 6px;
+}
+
+.btn-amber:hover {
+    background: #FFC24D;
+}
 
 /* 15. CONTACT PAGE
 --------------------------------------------------------- */

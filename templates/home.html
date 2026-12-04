@@ -373,13 +373,39 @@
 </section>
 {% endif %}
 
-<!-- FINAL CALL TO ACTION -->
+<!-- FINAL CALL TO ACTION + SPECIAL ADVERT -->
 <section class="contact section" id="contact">
-    <div class="container">
-        <span class="eyebrow">LET'S WORK TOGETHER</span>
-        <h2>Have a Project in Mind?</h2>
-        <p>Let's bring your creative ideas to life.</p>
-        <a href="{% url 'contact' %}" class="btn btn-primary">Send Us an Enquiry</a>
+    <div class="container cta-wrap">
+
+        <div class="cta-box">
+            <span class="eyebrow">LET'S WORK TOGETHER</span>
+            <h2>Have a Project in Mind?</h2>
+            <p>Let's bring your creative ideas to life.</p>
+            <a href="{% url 'contact' %}" class="btn btn-primary">Send Us an Enquiry</a>
+            <p>We got You covered <br>The Best Time Is Now <br>“Your imagination has no limits, and neither should your brand.” <br><br><br>— WiMPa Tech Solutions</p>
+        </div>
+
+        {% if advert %}
+        <aside class="advert-card" aria-label="Special advert">
+            {% if advert.image %}
+            <img class="advert-image" src="{{ advert.image.url }}" alt="{{ advert.title }}" loading="lazy">
+            {% endif %}
+
+            <div class="advert-body">
+                <span class="advert-badge">{{ advert.badge }}</span>
+                <h3>{{ advert.title }}</h3>
+                <p>{{ advert.description }}</p>
+
+                {% if advert.ends_on %}
+                <small class="advert-date">Offer ends {{ advert.ends_on|date:"j M Y" }}</small>
+                {% endif %}
+
+                <a class="btn btn-amber" href="{{ advert.action_url }}" target="_blank" rel="noopener noreferrer">{{
+                    advert.button_text }}</a>
+            </div>
+        </aside>
+        {% endif %}
+
     </div>
 </section>
 
