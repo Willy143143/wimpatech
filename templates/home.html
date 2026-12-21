@@ -373,10 +373,10 @@
 </section>
 {% endif %}
 
-<!-- FINAL CALL TO ACTION + SPECIAL ADVERT -->
 <section class="contact section" id="contact">
     <div class="container cta-wrap">
 
+        <!-- 1. CTA -->
         <div class="cta-box">
             <span class="eyebrow">LET'S WORK TOGETHER</span>
             <h2>Have a Project in Mind?</h2>
@@ -385,6 +385,29 @@
             <p>We got You covered <br>The Best Time Is Now <br>“Your imagination has no limits, and neither should your brand.” <br><br><br>— WiMPa Tech Solutions</p>
         </div>
 
+        <!-- 2. NEWSLETTER -->
+        <div class="newsletter-section" id="newsletter">
+            <span class="eyebrow">STAY UPDATED</span>
+            <h3>Join Our Newsletter</h3>
+            <p>Get news, tips and offers straight to your inbox.</p>
+
+            <form method="post" action="{% url 'subscribe_newsletter' %}" class="newsletter-form">
+                {% csrf_token %}
+                <input type="email" name="email" placeholder="Enter your email"
+                       aria-label="Your email address" required>
+                <button type="submit" class="btn btn-primary">Subscribe</button>
+            </form>
+
+            {% if newsletter_status == 'success' %}
+                <p class="form-message success">Thanks for subscribing!</p>
+            {% elif newsletter_status == 'exists' %}
+                <p class="form-message">Already subscribed.</p>
+            {% elif newsletter_status == 'error' %}
+                <p class="form-message error">Please enter a valid email.</p>
+            {% endif %}
+        </div>
+
+        <!-- 3. SPECIAL OFFER -->
         {% if advert %}
         <aside class="advert-card" aria-label="Special advert">
             {% if advert.image %}
@@ -407,5 +430,4 @@
 
     </div>
 </section>
-
 {% endblock %}

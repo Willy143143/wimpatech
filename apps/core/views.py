@@ -3,13 +3,21 @@ from django.utils import timezone
 from django.shortcuts import render, redirect
 from django.urls import reverse
 from django.views.decorators.http import require_POST
+from django.shortcuts import render, redirect, get_object_or_404
 
 from apps.content.models import (
-    Testimonial, Achievement, WorkStep, FAQ, Package, Brand, SpecialAdvert
+    Testimonial, Achievement, WorkStep, FAQ, Package, Brand, SpecialAdvert,
+    NewsletterSubscriber,
 )
+
 from apps.services.models import Service
 from apps.portfolio.models import Project
 from apps.videos.models import Video
+
+from django.core.exceptions import ValidationError
+from django.core.validators import validate_email
+
+from django.core import signing
 
 
 def home(request):
@@ -48,6 +56,7 @@ def home(request):
         'packages': packages,
         'brands': brands,
         'advert': advert,
+        'newsletter_status': request.GET.get('newsletter', ''),
         'feedback_status': request.GET.get('feedback', ''),
     }
 
@@ -82,3 +91,62 @@ def submit_feedback(request):
         return redirect(f'{back}?feedback=sent#feedback')
 
     return redirect(f'{back}?feedback=error#feedback')
+
+@require_POST
+def subscribe_newsletter(request):
+    back = reverse('home')
+
+    email = request.POST.get('email', '').strip().lower()
+
+    try:
+        validate_email(email)
+    except ValidationError:
+        return redirect(f'{back}?newsletter=error#newsletter')
+
+    subscriber, created = NewsletterSubscriber.objects.get_or_create(
+        email=email,
+        defaults={'is_active': True}
+    )
+
+    if created:
+        status = 'success'
+    elif not subscriber.is_active:
+        subscriber.is_active = True
+        subscriber.save(update_fields=['is_active'])
+        status = 'success'
+    else:
+        status = 'exists'
+
+    return redirect(f'{back}?newsletter={status}#newsletter')
+
+
+def unsubscribe_newsletter(request, token):
+    try:
+        subscriber_id = signing.loads(
+            token,
+            salt='wimpa-newsletter-unsubscribe'
+        )
+    except signing.BadSignature:
+        return render(
+            request,
+            'emails/unsubscribe_invalid.html'
+        )
+
+    subscriber = get_object_or_404(
+        NewsletterSubscriber,
+        pk=subscriber_id
+    )
+
+    if request.method == 'POST':
+        subscriber.is_active = False
+        subscriber.save(update_fields=['is_active'])
+
+        return render(
+            request,
+            'emails/unsubscribe_success.html'
+        )
+
+    return render(
+        request,
+        'emails/unsubscribe_confirm.html'
+    )

@@ -3,7 +3,6 @@ from django.core.validators import MinValueValidator, MaxValueValidator
 from urllib.parse import quote
 from django.db import models
 
-
 class Testimonial(models.Model):
     name = models.CharField(max_length=150)
     role = models.CharField(max_length=150, blank=True)
@@ -148,3 +147,33 @@ class SpecialAdvert(models.Model):
             return self.button_link
         text = f"Hi WiMPa, I'm interested in: {self.title}"
         return f'https://wa.me/256763613594?text={quote(text)}'
+
+class NewsletterSubscriber(models.Model):
+    email = models.EmailField(unique=True)
+    subscribed_at = models.DateTimeField(auto_now_add=True)
+    is_active = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ['-subscribed_at']
+
+    def __str__(self):
+        return self.email
+
+
+class NewsletterCampaign(models.Model):
+    subject = models.CharField(max_length=200)
+    message = models.TextField()
+    created_at = models.DateTimeField(auto_now_add=True)
+    sent_at = models.DateTimeField(null=True, blank=True)
+    is_sent = models.BooleanField(default=False)
+
+    class Meta:
+        ordering = ['-created_at']
+        verbose_name = "Newsletter Campaign"
+        verbose_name_plural = "Newsletter Campaigns"
+
+    def __str__(self):
+        return self.subject
+
+
+        

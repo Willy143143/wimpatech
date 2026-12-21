@@ -2136,3 +2136,70 @@ section[id] {
         opacity: 1;
     }
 }
+
+/* NEWSLETTER */
+.newsletter-section {
+    padding: 35px 0;
+    background: #f5f7fa;
+}
+
+.newsletter-content {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+}
+
+.newsletter-text h2 {
+    margin: 8px 0;
+    color: #1f2937;
+}
+
+.newsletter-text p {
+    margin-bottom: 20px;
+    color: #64748b;
+}
+
+.newsletter-form {
+    display: flex;
+    gap: 10px;
+    max-width: 600px;
+    margin: 0 auto 12px;
+}
+
+.newsletter-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font: inherit;
+}
+
+.newsletter-content small {
+    color: #64748b;
+}
+
+@media (max-width: 600px) {
+    .newsletter-form {
+        flex-direction: column;
+    }
+
+    .newsletter-form button {
+        width: 100%;
+    }
+}
+
+
+.newsletter-description {
+    max-width: 650px;
+    margin: 0 auto 20px;
+    color: #64748b;
+    text-align: center;
+}
+
+.newsletter-note {
+    display: block;
+    margin-top: 10px;
+    color: #64748b;
+    text-align: center;
+}
